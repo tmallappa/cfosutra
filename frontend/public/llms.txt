@@ -1,0 +1,34 @@
+# CFOSutra
+
+> CFOSutra is a part-time CFO and accounting services firm for growing, founder-run businesses. Built in Bengaluru, serving companies in the US, UK, Singapore, UAE and India.
+
+## What CFOSutra does
+
+- Finance Operations: bookkeeping, monthly close and reporting, KPI design, AR/AP management, GST/TDS and statutory compliance
+- CFO Services: part-time (fractional) CFO retainers, financial planning and budgeting, 13-week cash flow forecasting, board and investor reporting
+- Capital & Transactions: investor-ready financials, fundraising financial models, data room preparation, M&A and due diligence support, debt and equity financing support
+- On-Demand Talent: fractional CFOs, interim finance leads, controllers on demand, project specialists, finance team augmentation
+
+## Pricing (starting points, monthly retainers, no lock-in)
+
+- Starter Pack: Rs 25,000/month — bookkeeping, GST, TDS, payroll, monthly P&L; books closed by the 5th
+- Scale-Up Pack: Rs 65,000/month — adds controller oversight, AR/AP automation, 13-week cash forecast, investor-ready reporting, KPI tracking
+- Part-Time CFO: custom (typically Rs 80,000-1,80,000/month) — dedicated fractional CFO, annual operating plan, board support, fundraise model
+
+## Pages
+
+- / — Home: services, client outcome dashboards, about, insights, free tools, contact
+- /pricing — tiers, guided tier-finder quiz, FAQ
+- /services/finance-operations, /services/cfo-advisory, /services/transactions, /services/talent — service detail pages
+- /insights/:slug — 9 articles on part-time CFOs, ESOPs, cash flow, margins, D2C metrics, HoReCa finance
+- /resources/esop-toolkit — interactive ESOP value and vesting calculator
+- /resources/cashflow-forecast — 13-week cash flow model and AR aging guide
+- /resources/health-check — 10-question finance function self-assessment
+- /lp/accounting, /lp/cfo, /lp/restaurant — campaign landing pages
+
+## Contact
+
+- Email: ranjini@sutraadvisors.com
+- WhatsApp: +91 78292 37137
+- Book a call: https://calendly.com/ranjini-sutraadvisors/30min
+- Location: Bengaluru, India

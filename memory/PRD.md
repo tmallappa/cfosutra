@@ -37,6 +37,12 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 4)
+- Section eyebrows enlarged to text-lg across all pages
+- SEO/ads: Google Ads gtag (AW-18341378942) live in index.html, FAQ JSON-LD schema on /pricing, llms.txt + favicon.svg (ledger mark) in /public, title & meta description set
+- ArticleArt redesigned to ultra-minimal: quiet tinted band with mono index number + faint ledger mark; title carries the card
+- WhatsApp admin alerts: backend wired to Meta WhatsApp Cloud API (send_whatsapp_alert), env-gated — activates when WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID (and optionally WHATSAPP_TEMPLATE) are provided; NOT YET ACTIVE, awaiting user credentials
+
 ## Changelog (2026-08-13, rev 3)
 - Article thumbnails are now generated minimalist art (ArticleArt.jsx): per-article theme (letterforms, equity pie, growth bars, cash waves) in brand palette with ledger-line motif; same art used as cover on blog pages
 - Lead email alerts live: every enquiry triggers a branded notification to ranjini@sutraadvisors.com via Emergent managed Resend (reply-to set to enquirer). Verified in logs.

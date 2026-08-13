@@ -18,7 +18,7 @@ export default function ServicePage() {
             <ArrowLeft size={13} /> All services
           </Link>
         </FadeUp>
-        <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">Service area {service.num}</p>
+        <p className="font-mono text-lg uppercase tracking-[0.25em] text-ink-mid mb-5">Service area {service.num}</p>
         <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl tracking-tight text-ink mb-8">
           <RevealLine animateOnLoad>{service.headline[0]}</RevealLine>
           <RevealLine animateOnLoad delay={0.12}><span className="italic text-green">{service.headline[1]}</span></RevealLine>

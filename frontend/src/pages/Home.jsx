@@ -12,7 +12,7 @@ import {
 } from "../data/content";
 
 const Eyebrow = ({ children, light = false }) => (
-  <p className={`font-mono text-sm uppercase tracking-[0.25em] mb-5 ${light ? "text-mint" : "text-ink-mid"}`} data-testid="section-eyebrow">
+  <p className={`font-mono text-lg uppercase tracking-[0.25em] mb-5 ${light ? "text-mint" : "text-ink-mid"}`} data-testid="section-eyebrow">
     {children}
   </p>
 );
@@ -288,7 +288,7 @@ function Insights() {
           {ARTICLES.map((a, i) => (
             <FadeUp key={a.slug} delay={(i % 3) * 0.08} className="h-full">
               <Link to={`/insights/${a.slug}`} data-testid={`article-card-${a.slug}`} className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                <div className="h-44 overflow-hidden">
+                <div className="h-28 overflow-hidden">
                   <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
                     <ArticleArt slug={a.slug} data-testid={`article-thumb-${a.slug}`} />
                   </div>

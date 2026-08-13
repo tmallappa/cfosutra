@@ -33,7 +33,7 @@ export default function CashflowTool() {
             <ArrowLeft size={13} /> All resources
           </Link>
         </FadeUp>
-        <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">Working model &amp; guide · Free</p>
+        <p className="font-mono text-lg uppercase tracking-[0.25em] text-ink-mid mb-5">Working model &amp; guide · Free</p>
         <h1 className="font-serif text-5xl sm:text-6xl tracking-tight text-ink mb-6">
           <RevealLine animateOnLoad>13-Week Cash Flow <span className="italic text-green">Forecast.</span></RevealLine>
         </h1>

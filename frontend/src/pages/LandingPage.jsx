@@ -21,7 +21,7 @@ export default function LandingPage() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-16">
         <div className="lg:col-span-7">
           <FadeUp y={14}>
-            <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">{lp.eyebrow}</p>
+            <p className="font-mono text-lg uppercase tracking-[0.25em] text-ink-mid mb-5">{lp.eyebrow}</p>
           </FadeUp>
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.04] text-ink mb-8">
             <RevealLine animateOnLoad>{lp.headline[0]}</RevealLine>

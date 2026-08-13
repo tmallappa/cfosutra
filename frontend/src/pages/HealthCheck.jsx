@@ -34,7 +34,7 @@ export default function HealthCheck() {
             <ArrowLeft size={13} /> All resources
           </Link>
         </FadeUp>
-        <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">Interactive self-assessment · 5 minutes</p>
+        <p className="font-mono text-lg uppercase tracking-[0.25em] text-ink-mid mb-5">Interactive self-assessment · 5 minutes</p>
         <h1 className="font-serif text-5xl sm:text-6xl tracking-tight text-ink mb-6">
           <RevealLine animateOnLoad>Finance Function <span className="italic text-green">Health Check.</span></RevealLine>
         </h1>

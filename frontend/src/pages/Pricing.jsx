@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react";
 import { RevealLine, FadeUp } from "../components/Reveal";
@@ -105,10 +105,28 @@ function Quiz({ onResult }) {
 export default function Pricing() {
   const [result, setResult] = useState(null);
 
+  useEffect(() => {
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: PRICING_FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    };
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = "faq-schema";
+    script.textContent = JSON.stringify(faqSchema);
+    document.head.appendChild(script);
+    return () => document.getElementById("faq-schema")?.remove();
+  }, []);
+
   return (
     <main className="pt-32 pb-16" data-testid="pricing-page">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">Transparent pricing</p>
+        <p className="font-mono text-lg uppercase tracking-[0.25em] text-ink-mid mb-5">Transparent pricing</p>
         <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl tracking-tight text-ink mb-8">
           <RevealLine animateOnLoad>Simple tiers.</RevealLine>
           <RevealLine animateOnLoad delay={0.12}><span className="italic text-green">Right for your stage.</span></RevealLine>

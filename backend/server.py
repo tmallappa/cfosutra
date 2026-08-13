@@ -127,6 +127,31 @@ async def send_email(*, to: str, subject: str, html: str, reply_to: Optional[str
     return resp.json().get("id")
 
 
+async def send_whatsapp_alert(e) -> None:
+    token = os.environ.get("WHATSAPP_TOKEN")
+    phone_id = os.environ.get("WHATSAPP_PHONE_NUMBER_ID")
+    to = os.environ.get("WHATSAPP_TO", "917829237137")
+    template = os.environ.get("WHATSAPP_TEMPLATE", "hello_world")
+    if not token or not phone_id:
+        return
+    try:
+        async with httpx.AsyncClient(timeout=30) as client:
+            resp = await client.post(
+                f"https://graph.facebook.com/v21.0/{phone_id}/messages",
+                headers={"Authorization": f"Bearer {token}"},
+                json={
+                    "messaging_product": "whatsapp",
+                    "to": to,
+                    "type": "template",
+                    "template": {"name": template, "language": {"code": "en_US"}},
+                },
+            )
+            resp.raise_for_status()
+        logger.info("WhatsApp alert sent for enquiry from %s", e.email)
+    except Exception as exc:
+        logger.error("WhatsApp alert failed: %s", exc)
+
+
 async def notify_enquiry(e) -> None:
     if not OWNER_EMAIL:
         return
@@ -154,6 +179,7 @@ async def notify_enquiry(e) -> None:
         logger.info("Enquiry notification sent for %s", e.email)
     except Exception as exc:
         logger.error("Enquiry notification failed: %s", exc)
+    await send_whatsapp_alert(e)
 
 
 
