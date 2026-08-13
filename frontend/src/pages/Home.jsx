@@ -100,24 +100,24 @@ function ServicesSection() {
         <FadeUp className="max-w-xl text-ink-mid leading-relaxed mb-10">
           Four service areas. Each one built around a specific set of needs. Click any to see the full detail.
         </FadeUp>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
           {SERVICES.map((s, i) => (
             <FadeUp key={s.slug} delay={i * 0.08} className="h-full">
               <Link
                 to={`/services/${s.slug}`}
                 data-testid={`service-card-${s.slug}`}
-                className="group flex flex-col h-full bg-white rounded-2xl p-9 lg:p-10 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                className="group flex flex-col h-full bg-white rounded-2xl p-5 sm:p-7 lg:p-10 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
-                <span className="font-mono text-xs text-ink-soft tracking-[0.2em] mb-6">{s.num}</span>
-                <h3 className="font-serif text-3xl text-ink mb-4 group-hover:text-green transition-colors duration-300">{s.title}</h3>
-                <p className="text-sm text-ink-mid leading-relaxed mb-8 flex-1">{s.desc}</p>
-                <div className="flex flex-wrap gap-2 mb-8">
+                <span className="font-mono text-[10px] sm:text-xs text-ink-soft tracking-[0.2em] mb-4 sm:mb-6">{s.num}</span>
+                <h3 className="font-serif text-lg sm:text-2xl lg:text-3xl text-ink mb-2 sm:mb-4 group-hover:text-green transition-colors duration-300">{s.title}</h3>
+                <p className="text-xs sm:text-sm text-ink-mid leading-relaxed mb-4 sm:mb-8 flex-1 hidden sm:block">{s.desc}</p>
+                <div className="hidden sm:flex flex-wrap gap-2 mb-8">
                   {s.pills.map((p) => (
                     <span key={p} className="text-[11px] font-mono uppercase tracking-wider bg-green-lt text-green px-3 py-1 rounded-full">{p}</span>
                   ))}
                 </div>
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-green">
-                  Explore <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1.5" />
+                <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-green">
+                  Explore <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
                 </span>
               </Link>
             </FadeUp>

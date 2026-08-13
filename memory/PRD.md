@@ -37,6 +37,9 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 15)
+- Service cards grid is 2-column on mobile (compact cards: number, title, Explore link; description and pills show from sm up)
+
 ## Changelog (2026-08-13, rev 14)
 - Hero tagline restyled to small mono uppercase letterspaced (matching "Powered by AI" badge style); service card illustrations removed from Home (kept on service detail pages)
 
