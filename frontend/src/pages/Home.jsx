@@ -283,17 +283,14 @@ function Insights() {
           {ARTICLES.map((a, i) => (
             <FadeUp key={a.slug} delay={(i % 3) * 0.08} className="h-full">
               <Link to={`/insights/${a.slug}`} data-testid={`article-card-${a.slug}`} className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                <div className="h-28 overflow-hidden">
-                  <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
-                    <ArticleArt slug={a.slug} data-testid={`article-thumb-${a.slug}`} />
-                  </div>
+                <div className="h-56 overflow-hidden">
+                  <ArticleArt slug={a.slug} title={a.title} data-testid={`article-thumb-${a.slug}`} />
                 </div>
-                <div className="flex flex-col flex-1 p-7">
+                <div className="flex flex-col flex-1 p-7 pt-5">
                   <div className="flex items-center justify-between mb-4">
                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-green">{a.tag}</span>
                     <span className="font-mono text-[10px] text-ink-soft">{a.readTime}</span>
                   </div>
-                  <h3 className="font-serif text-xl leading-snug text-ink mb-3 group-hover:text-green transition-colors duration-300 flex-none">{a.title}</h3>
                   <p className="text-sm text-ink-mid leading-relaxed flex-1">{a.excerpt}</p>
                   <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-green uppercase tracking-wider">
                     Read <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />

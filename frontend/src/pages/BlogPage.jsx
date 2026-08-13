@@ -32,7 +32,7 @@ export default function BlogPage() {
           {article.excerpt}
         </FadeUp>
         <FadeUp className="mb-12">
-          <ArticleArt slug={slug} className="h-40 sm:h-48 rounded-2xl" />
+          <ArticleArt slug={slug} showTitle={false} className="h-40 sm:h-48 rounded-2xl" />
         </FadeUp>
         <div className="space-y-12">
           {body.map((section, i) => (
