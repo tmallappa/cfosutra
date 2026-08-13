@@ -1,10 +1,8 @@
-import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Sparkles, TrendingUp, TrendingDown } from "lucide-react";
 import { RevealLine, FadeUp } from "../components/Reveal";
 import ArticleArt from "../components/ArticleArt";
-import AbstractScene from "../components/AbstractScene";
 import EnquiryForm from "../components/EnquiryForm";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../components/ui/tabs";
 import {
@@ -18,15 +16,14 @@ const Eyebrow = ({ children, light = false }) => (
 );
 
 function Hero() {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
-
   return (
-    <section ref={ref} className="relative pt-32 pb-12 lg:pt-36 lg:pb-16 overflow-hidden" data-testid="hero-section">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
-        <div className="lg:col-span-7">
+    <section className="relative pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden" data-testid="hero-section">
+      <div className="absolute inset-0" aria-hidden="true">
+        <img src="/images/hero-bg.jpeg" alt="" className="w-full h-full object-cover opacity-70" data-testid="hero-bg-image" />
+        <div className="absolute inset-0 bg-gradient-to-r from-paper via-paper/75 to-paper/25" />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="max-w-2xl">
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-ink" data-testid="hero-headline">
             <RevealLine animateOnLoad delay={0.1}>Part-time CFO &amp;</RevealLine>
             <RevealLine animateOnLoad delay={0.22}>Accounting Services</RevealLine>
@@ -52,17 +49,9 @@ function Hero() {
             >
               Talk to us — it's free <ArrowUpRight size={15} />
             </a>
-            <a href="#services" data-testid="hero-secondary-cta" className="inline-flex items-center gap-2 border border-rule text-ink text-sm font-medium px-7 py-4 rounded-sm hover:bg-green-lt transition-colors duration-200">
+            <a href="#services" data-testid="hero-secondary-cta" className="inline-flex items-center gap-2 border border-rule bg-paper/70 backdrop-blur-sm text-ink text-sm font-medium px-7 py-4 rounded-sm hover:bg-green-lt transition-colors duration-200">
               See what we do <ArrowRight size={15} />
             </a>
-          </FadeUp>
-        </div>
-        <div className="lg:col-span-5 hidden lg:block">
-          <FadeUp delay={0.4} y={40}>
-            <motion.div style={{ y: imgY }} className="relative">
-              <div className="absolute -top-4 -left-4 w-full h-full border border-green/30 rounded-sm" />
-              <AbstractScene variant="hero" className="relative w-full h-[420px] rounded-2xl" data-testid="hero-image" />
-            </motion.div>
           </FadeUp>
         </div>
       </div>

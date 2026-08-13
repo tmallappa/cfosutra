@@ -1,7 +1,6 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ArrowLeft } from "lucide-react";
 import { RevealLine, FadeUp } from "../components/Reveal";
-import AbstractScene from "../components/AbstractScene";
 import EnquiryForm from "../components/EnquiryForm";
 import { CALENDLY_URL, SERVICES } from "../data/content";
 
@@ -31,7 +30,7 @@ export default function ServicePage() {
           ))}
         </FadeUp>
         <FadeUp delay={0.15} className="mb-16">
-          <AbstractScene variant={slug} className="w-full h-64 sm:h-80 rounded-2xl" data-testid="service-hero-image" />
+          <img src={`/images/service-${slug}.png`} alt={`${service.title} — illustration`} className="w-full h-64 sm:h-80 object-cover rounded-2xl" data-testid="service-hero-image" />
         </FadeUp>
 
         <div className="border-t border-rule">
