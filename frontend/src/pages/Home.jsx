@@ -34,7 +34,7 @@ function Hero() {
             </RevealLine>
           </h1>
           <FadeUp delay={0.45} y={20} className="mt-6">
-            <p className="font-sans font-medium text-base sm:text-lg text-ink-mid" data-testid="hero-tagline">Aiding financial clarity to make better decisions</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-mid" data-testid="hero-tagline">Aiding financial clarity to make better decisions</p>
           </FadeUp>
           <FadeUp delay={0.55} y={20} className="mt-6 flex items-center">
             <span className="inline-flex items-center gap-2 border border-green/30 bg-green-lt text-green font-mono text-[11px] uppercase tracking-[0.2em] px-4 py-2 rounded-full" data-testid="hero-ai-tag">
@@ -106,12 +106,8 @@ function ServicesSection() {
               <Link
                 to={`/services/${s.slug}`}
                 data-testid={`service-card-${s.slug}`}
-                className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                className="group flex flex-col h-full bg-white rounded-2xl p-9 lg:p-10 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="h-44 overflow-hidden">
-                  <img src={`/images/service-${s.slug}.png`} alt={`${s.title} illustration`} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-testid={`service-illustration-${s.slug}`} />
-                </div>
-                <div className="flex flex-col flex-1 p-9 lg:p-10">
                 <span className="font-mono text-xs text-ink-soft tracking-[0.2em] mb-6">{s.num}</span>
                 <h3 className="font-serif text-3xl text-ink mb-4 group-hover:text-green transition-colors duration-300">{s.title}</h3>
                 <p className="text-sm text-ink-mid leading-relaxed mb-8 flex-1">{s.desc}</p>
@@ -123,7 +119,6 @@ function ServicesSection() {
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-green">
                   Explore <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1.5" />
                 </span>
-                </div>
               </Link>
             </FadeUp>
           ))}

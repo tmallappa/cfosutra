@@ -37,6 +37,9 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 14)
+- Hero tagline restyled to small mono uppercase letterspaced (matching "Powered by AI" badge style); service card illustrations removed from Home (kept on service detail pages)
+
 ## Changelog (2026-08-13, rev 13)
 - Ticker removed: replaced with a calm static services index (all 18 services as a dot-separated line under the hero)
 - 4 generated service illustrations (same editorial style) added to service cards on Home and as banners on service detail pages
