@@ -1,0 +1,44 @@
+# CFOSutra — Website Rebuild (PRD)
+
+## Original problem statement
+"Build a website for CFO Sutra - A part-time CFO & Accounting Services firm for growing businesses. Everything you need is in the .md file attached." (CFOSutra-Website-Content.md: full brand, copy, page list, pricing, blogs, tools, Google Ads LPs.)
+
+## User choices
+- Goal: Marketing site + enquiry form + admin to view enquiries
+- Style: Clean light corporate (per brand palette/typography in .md)
+- Integrations: WhatsApp (click-to-chat) + Calendly (booking link)
+
+## User personas
+- Founder/operator of a growing business (₹2Cr–₹200Cr) evaluating outsourced finance
+- Funded startup founder seeking part-time CFO
+- CFOSutra admin (Ranjini / Madhurya) reviewing inbound enquiries
+
+## Architecture
+- Frontend: React 19 + react-router-dom 7, Tailwind (brand tokens), framer-motion reveals, lenis smooth scroll, react-fast-marquee ticker, sonner toasts
+- Backend: FastAPI + Motor (MongoDB), JWT auth (bcrypt + PyJWT), /api prefix
+- Admin: token in localStorage (Bearer), dashboard lists enquiries with status workflow
+
+## Implemented (2026-08-13)
+- Homepage: kinetic hero (masked line reveal, parallax image), 3-row services marquee ticker, 4 service cards, tabbed outcome dashboard mockups (D2C / Manufacturing / Software), About with founders + differentiators, 9-article Insights grid, 3 resource cards, contact section with enquiry form, forest footer with big CTA
+- Pricing page: 3 tiers, 4-question tier-finder quiz with recommendation badge, complexity notes, FAQ accordion
+- 4 service detail pages (/services/:slug) with enquiry forms
+- 9 blog article pages (/insights/:slug) with full editorial bodies + CTA + read-next
+- 3 interactive tools: ESOP calculator (value, ownership, vesting schedule), 13-week cash flow mockup + AR aging with amber crunch flags, 10-question finance health check with scoring and per-gap fixes
+- 3 Google Ads landing pages (/lp/accounting, /lp/cfo, /lp/restaurant) with enquiry forms
+- Backend: POST /api/enquiries (public), GET /api/enquiries + PATCH status (JWT), POST /api/auth/login, GET /api/auth/me, admin seeded on startup
+- Admin dashboard (/admin/login, /admin): list enquiries, mark new/contacted/closed
+- WhatsApp floating button + footer link (wa.me click-to-chat), Calendly links everywhere
+
+## Credentials (test)
+- Admin: admin@cfosutra.com / CFOsutra#2025
+
+## Pending / notes
+- WHATSAPP_NUMBER is a PLACEHOLDER (919876543210) — .md had no phone number; user must provide the real number (edit src/data/content.js)
+- Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
+- Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
+
+## Backlog
+- P0: Real WhatsApp number from client
+- P1: Google Ads conversion tag + FAQ schema JSON-LD + llms.txt + favicon
+- P1: Email notification on new enquiry (Resend)
+- P2: Editable article CMS, CSV export of enquiries, Google Ads campaign pages polish
