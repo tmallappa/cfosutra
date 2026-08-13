@@ -37,6 +37,9 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 11)
+- Ticker redesigned: background band removed, now large serif-italic words drifting on the paper background; hero eyebrow removed; added tagline "Aiding financial clarity to make better decisions" under hero headline
+
 ## Changelog (2026-08-13, rev 10)
 - BACKEND REMOVED: FastAPI/MongoDB deleted; project is now a pure React frontend (Netlify-ready). Enquiry form uses Netlify Forms (hidden static form in index.html + JS POST to "/"). Admin dashboard/auth removed. netlify.toml at repo root (base=frontend, yarn build, SPA redirect). No env vars required. Email alerts now = Netlify form notifications (manual dashboard setup).
 

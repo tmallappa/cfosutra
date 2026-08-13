@@ -27,9 +27,6 @@ function Hero() {
     <section ref={ref} className="relative pt-32 pb-12 lg:pt-36 lg:pb-16 overflow-hidden" data-testid="hero-section">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
         <div className="lg:col-span-7">
-          <FadeUp y={16}>
-            <Eyebrow>CFO Services · Accounting Outsourcing</Eyebrow>
-          </FadeUp>
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] tracking-tight text-ink" data-testid="hero-headline">
             <RevealLine animateOnLoad delay={0.1}>Part-time CFO &amp;</RevealLine>
             <RevealLine animateOnLoad delay={0.22}>Accounting Services</RevealLine>
@@ -37,7 +34,10 @@ function Hero() {
               <span className="italic text-green">for Growing Businesses</span>
             </RevealLine>
           </h1>
-          <FadeUp delay={0.5} y={20} className="mt-8 flex items-center">
+          <FadeUp delay={0.45} y={20} className="mt-6">
+            <p className="font-serif italic text-xl sm:text-2xl text-ink-mid" data-testid="hero-tagline">Aiding financial clarity to make better decisions</p>
+          </FadeUp>
+          <FadeUp delay={0.55} y={20} className="mt-6 flex items-center">
             <span className="inline-flex items-center gap-2 border border-green/30 bg-green-lt text-green font-mono text-[11px] uppercase tracking-[0.2em] px-4 py-2 rounded-full" data-testid="hero-ai-tag">
               <Sparkles size={13} /> Powered by AI
             </span>
@@ -72,12 +72,12 @@ function Hero() {
 
 function Ticker() {
   return (
-    <div className="border-y border-rule bg-green-lt/60 py-5 space-y-4 overflow-hidden" data-testid="services-ticker">
+    <div className="py-8 space-y-5 overflow-hidden" data-testid="services-ticker">
       {TICKER_ROWS.map((row, i) => (
-        <Marquee key={i} speed={18 + i * 4} direction={i === 1 ? "right" : "left"} gradient={false} pauseOnHover>
+        <Marquee key={i} speed={16 + i * 5} direction={i === 1 ? "right" : "left"} gradient={false} pauseOnHover>
           {row.map((item) => (
-            <span key={item} className="mx-6 font-mono text-xs uppercase tracking-[0.25em] text-green whitespace-nowrap">
-              {item} <span className="text-green/40 ml-12">·</span>
+            <span key={item} className="mx-8 font-serif italic text-2xl sm:text-3xl text-ink-soft/70 whitespace-nowrap">
+              {item} <span className="not-italic text-green/50 mx-6">·</span>
             </span>
           ))}
         </Marquee>
