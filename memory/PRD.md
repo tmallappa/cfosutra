@@ -37,6 +37,9 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 8)
+- Author bylines: each article credited to Ranjini Karthik or Madhurya Shankar on the card meta row and on the article page
+
 ## Changelog (2026-08-13, rev 7)
 - ArticleArt redesigned per user reference (HBR-style): title-led tinted thumbnail (sage/green-lt/cream) with faint geometric line-art motif unique per article (cubes, rings, arcs, bars, grid, waves, stairs, hex, circles); card body now shows tag + read time + excerpt + Read link; blog cover uses motif-only variant
 

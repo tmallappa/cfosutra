@@ -289,7 +289,7 @@ function Insights() {
                 <div className="flex flex-col flex-1 p-7 pt-5">
                   <div className="flex items-center justify-between mb-4">
                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-green">{a.tag}</span>
-                    <span className="font-mono text-[10px] text-ink-soft">{a.readTime}</span>
+                    <span className="font-mono text-[10px] text-ink-soft whitespace-nowrap">{a.readTime} · {a.author}</span>
                   </div>
                   <p className="text-sm text-ink-mid leading-relaxed flex-1">{a.excerpt}</p>
                   <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-green uppercase tracking-wider">

@@ -24,6 +24,7 @@ export default function BlogPage() {
         <div className="flex items-center gap-4 mb-8">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-green bg-green-lt px-3 py-1 rounded-full">{article.tag}</span>
           <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-ink-soft"><Clock size={11} /> {article.readTime} read</span>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-ink-soft" data-testid="blog-author">By {article.author}</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-5xl tracking-tight leading-tight text-ink mb-8" data-testid="blog-title">
           <RevealLine animateOnLoad>{article.title}</RevealLine>
