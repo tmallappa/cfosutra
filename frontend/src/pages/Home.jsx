@@ -27,7 +27,7 @@ function Hero() {
     <section ref={ref} className="relative pt-32 pb-12 lg:pt-36 lg:pb-16 overflow-hidden" data-testid="hero-section">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
         <div className="lg:col-span-7">
-          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] tracking-tight text-ink" data-testid="hero-headline">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-ink" data-testid="hero-headline">
             <RevealLine animateOnLoad delay={0.1}>Part-time CFO &amp;</RevealLine>
             <RevealLine animateOnLoad delay={0.22}>Accounting Services</RevealLine>
             <RevealLine animateOnLoad delay={0.34}>
@@ -35,7 +35,7 @@ function Hero() {
             </RevealLine>
           </h1>
           <FadeUp delay={0.45} y={20} className="mt-6">
-            <p className="font-serif italic text-xl sm:text-2xl text-ink-mid" data-testid="hero-tagline">Aiding financial clarity to make better decisions</p>
+            <p className="font-sans font-medium text-base sm:text-lg text-ink-mid" data-testid="hero-tagline">Aiding financial clarity to make better decisions</p>
           </FadeUp>
           <FadeUp delay={0.55} y={20} className="mt-6 flex items-center">
             <span className="inline-flex items-center gap-2 border border-green/30 bg-green-lt text-green font-mono text-[11px] uppercase tracking-[0.2em] px-4 py-2 rounded-full" data-testid="hero-ai-tag">
@@ -61,7 +61,7 @@ function Hero() {
           <FadeUp delay={0.4} y={40}>
             <motion.div style={{ y: imgY }} className="relative">
               <div className="absolute -top-4 -left-4 w-full h-full border border-green/30 rounded-sm" />
-              <img src={IMAGES.hero} alt="CFOSutra finance team workspace" className="relative w-full h-[420px] object-cover rounded-2xl" data-testid="hero-image" />
+              <img src="/images/hero-illustration.png" alt="Illustration of CFOSutra advisors reviewing financial charts" className="relative w-full h-[420px] object-cover rounded-2xl" data-testid="hero-image" />
             </motion.div>
           </FadeUp>
         </div>
@@ -76,8 +76,8 @@ function Ticker() {
       {TICKER_ROWS.map((row, i) => (
         <Marquee key={i} speed={16 + i * 5} direction={i === 1 ? "right" : "left"} gradient={false} pauseOnHover>
           {row.map((item) => (
-            <span key={item} className="mx-8 font-serif italic text-2xl sm:text-3xl text-ink-soft/70 whitespace-nowrap">
-              {item} <span className="not-italic text-green/50 mx-6">·</span>
+            <span key={item} className="mx-7 font-sans font-light text-lg sm:text-xl text-ink-soft whitespace-nowrap">
+              {item} <span className="text-green/40 mx-5">·</span>
             </span>
           ))}
         </Marquee>

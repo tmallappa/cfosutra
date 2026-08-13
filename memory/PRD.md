@@ -37,6 +37,9 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 12)
+- Hero photo replaced with generated editorial illustration (/public/images/hero-illustration.png) matching the founders-portrait art style; hero headline reduced one size step; tagline switched to sans (CTA-style); ticker switched to lean light sans
+
 ## Changelog (2026-08-13, rev 11)
 - Ticker redesigned: background band removed, now large serif-italic words drifting on the paper background; hero eyebrow removed; added tagline "Aiding financial clarity to make better decisions" under hero headline
 
