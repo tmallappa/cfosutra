@@ -224,53 +224,48 @@ function About() {
   return (
     <section id="about" className="py-16 lg:py-20" data-testid="about-section">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <Eyebrow>Who we are</Eyebrow>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-6">
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink mb-10">
-              <RevealLine>The Team Behind</RevealLine>
-              <RevealLine delay={0.12}><span className="italic text-green">CFOSutra.</span></RevealLine>
-            </h2>
-            <FadeUp className="space-y-5 text-ink-mid leading-relaxed text-[15px]">
-              <p>CFOSutra was built on a simple belief: founders and operators deserve financial partners who speak their language, work at their pace, and care about the outcome — not just the compliance checkbox.</p>
-              <p>We work with founder-run and owner-governed businesses across industries, turning unstructured processes and fragmented data into clear financial intelligence. Cash flow forecasts that actually reflect reality. P&L that tells a story. Books that close on time, every month.</p>
-              <p>Our team uses modern accounting tools, structured workflows, and a relentless attention to detail — because good numbers come from rigorous process, not just good software. We automate the repetitive so our team spends time on analysis, not data entry.</p>
-              <p className="text-ink font-medium">If you're looking for a firm that files your returns and disappears, we're not the right fit. If you want a team that thinks like a CFO, works like a partner, and shows up every month — let's talk.</p>
-            </FadeUp>
-            <FadeUp delay={0.15} className="mt-10">
-              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" data-testid="about-cta" className="inline-flex items-center gap-2 text-green font-medium text-sm border-b border-green/40 pb-1 hover:gap-3 transition-all duration-200">
-                Book a free 30-minute call <ArrowRight size={15} />
-              </a>
-            </FadeUp>
-          </div>
-          <div className="lg:col-span-6">
-            <FadeUp delay={0.1}>
-              <div className="relative">
-                <img src="/images/founders-portrait.png" alt="Illustrated portrait of CFOSutra founders Ranjini Karthik and Madhurya Shankar" className="w-full rounded-2xl" data-testid="founders-image" />
-                <div className="absolute -bottom-6 left-6 bg-white rounded-xl px-6 py-4 shadow-md">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft mb-1">Founders</p>
-                  <p className="font-serif text-xl text-ink">Ranjini Karthik · Madhurya Shankar</p>
+        <FadeUp>
+          <div className="bg-white rounded-2xl p-8 lg:p-14 shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7">
+                <Eyebrow>Who we are</Eyebrow>
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink mb-6">
+                  <RevealLine>The Team Behind <span className="italic text-green">CFOSutra.</span></RevealLine>
+                </h2>
+                <div className="space-y-4 text-ink-mid leading-relaxed text-sm max-w-xl">
+                  <p>CFOSutra was built on a simple belief: founders and operators deserve financial partners who speak their language, work at their pace, and care about the outcome — not just the compliance checkbox.</p>
+                  <p>We work with founder-run and owner-governed businesses across industries, turning unstructured processes and fragmented data into clear financial intelligence. Cash flow forecasts that actually reflect reality. P&L that tells a story. Books that close on time, every month.</p>
+                  <p>Our team uses modern accounting tools, structured workflows, and a relentless attention to detail — because good numbers come from rigorous process, not just good software. We automate the repetitive so our team spends time on analysis, not data entry.</p>
+                  <p className="text-ink font-medium">If you're looking for a firm that files your returns and disappears, we're not the right fit. If you want a team that thinks like a CFO, works like a partner, and shows up every month — let's talk.</p>
+                </div>
+                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" data-testid="about-cta" className="mt-7 inline-flex items-center gap-2 text-green font-medium text-sm border-b border-green/40 pb-1 hover:gap-3 transition-all duration-200">
+                  Book a free 30-minute call <ArrowRight size={15} />
+                </a>
+              </div>
+              <div className="lg:col-span-5">
+                <div className="relative max-w-sm mx-auto">
+                  <img src="/images/founders-portrait.png" alt="Illustrated portrait of CFOSutra founders Ranjini Karthik and Madhurya Shankar" className="w-full h-80 object-cover object-top rounded-2xl" data-testid="founders-image" />
+                  <div className="absolute -bottom-5 left-5 bg-white rounded-xl px-5 py-3 shadow-md">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft mb-0.5">Founders</p>
+                    <p className="font-serif text-lg text-ink">Ranjini Karthik · Madhurya Shankar</p>
+                  </div>
                 </div>
               </div>
-            </FadeUp>
-            <div className="mt-16 space-y-0">
+            </div>
+            <div className="mt-12 pt-8 border-t border-rule grid grid-cols-1 md:grid-cols-3 gap-6">
               {DIFFERENTIATORS.map((d, i) => (
-                <FadeUp key={d.title} delay={i * 0.08}>
-                  <div className="flex gap-6 py-7 border-t border-rule last:border-b" data-testid={`differentiator-${i + 1}`}>
-                    <span className="font-mono text-xs text-green pt-1 tracking-[0.2em]">0{i + 1}</span>
-                    <div>
-                      <h3 className="font-serif text-xl text-ink mb-2">{d.title}</h3>
-                      <p className="text-sm text-ink-mid leading-relaxed">{d.text}</p>
-                    </div>
+                <div key={d.title} className="flex gap-4" data-testid={`differentiator-${i + 1}`}>
+                  <span className="font-mono text-xs text-green pt-1 tracking-[0.2em]">0{i + 1}</span>
+                  <div>
+                    <h3 className="font-serif text-lg text-ink mb-1.5">{d.title}</h3>
+                    <p className="text-xs text-ink-mid leading-relaxed">{d.text}</p>
                   </div>
-                </FadeUp>
+                </div>
               ))}
             </div>
-            <FadeUp delay={0.2} className="mt-8">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-soft">Built in Bengaluru. Serving companies worldwide. US · UK · Singapore · UAE · India</p>
-            </FadeUp>
+            <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">Built in Bengaluru. Serving companies worldwide. US · UK · Singapore · UAE · India</p>
           </div>
-        </div>
+        </FadeUp>
       </div>
     </section>
   );

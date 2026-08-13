@@ -37,6 +37,9 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 6)
+- About section compacted into a single rounded rectangle block (text + smaller portrait + 3 differentiators row); also fixed RevealLine to observe its wrapper so scroll-triggered headings always reveal
+
 ## Changelog (2026-08-13, rev 5)
 - Founders portrait: generated editorial illustration from the two real photos (Gemini Nano Banana via EMERGENT_LLM_KEY) — Ranjini seated, Madhurya standing beside, brand palette; saved to /public/images/founders-portrait.png and used in About
 

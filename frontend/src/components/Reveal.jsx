@@ -1,14 +1,17 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useInView } from "framer-motion";
 
 export const RevealLine = ({ children, delay = 0, className = "", animateOnLoad = false }) => {
   const reduce = useReducedMotion();
-  const trigger = animateOnLoad ? { animate: { y: "0%" } } : { whileInView: { y: "0%" }, viewport: { once: true, margin: "-10% 0px" } };
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+  const show = reduce || animateOnLoad || inView;
   return (
-    <span className={`block overflow-hidden ${className}`}>
+    <span ref={ref} className={`block overflow-hidden ${className}`}>
       <motion.span
         className="block"
         initial={reduce ? false : { y: "110%" }}
-        {...trigger}
+        animate={show ? { y: "0%" } : {}}
         transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
       >
         {children}
