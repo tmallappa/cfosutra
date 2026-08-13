@@ -39,6 +39,7 @@ EMAIL_KEY = os.environ["EMERGENT_EMAIL_KEY"]
 EMAIL_FROM_NAME = os.environ["EMAIL_FROM_NAME"]
 EMAIL_REPLY_TO = os.environ.get("EMAIL_REPLY_TO")
 OWNER_EMAIL = os.environ.get("OWNER_EMAIL")
+OWNER_EMAILS = [e.strip() for e in os.environ.get("OWNER_EMAILS", "").split(",") if e.strip()] or ([OWNER_EMAIL] if OWNER_EMAIL else [])
 
 _SHORTENERS = ("bit.ly", "tinyurl.com", "t.co", "is.gd", "cutt.ly", "goo.gl", "rebrand.ly")
 _CRED_ASK = ("reply with your password", "reply with the code", "send your password", "cvv",
@@ -153,7 +154,7 @@ async def send_whatsapp_alert(e) -> None:
 
 
 async def notify_enquiry(e) -> None:
-    if not OWNER_EMAIL:
+    if not OWNER_EMAILS:
         return
     try:
         subject = f"New enquiry — {e.name} ({e.source or 'website'})"
@@ -175,7 +176,8 @@ async def notify_enquiry(e) -> None:
             f'<p style="margin:24px 0 0;font-family:Arial,sans-serif;font-size:12px;color:#8a8a84">Sent by {escape(EMAIL_FROM_NAME)}. Reply directly to reach the enquirer.</p>'
             '</td></tr></table></td></tr></table>'
         )
-        await send_email(to=OWNER_EMAIL, subject=subject, html=html, reply_to=e.email)
+        for recipient in OWNER_EMAILS:
+            await send_email(to=recipient, subject=subject, html=html, reply_to=e.email)
         logger.info("Enquiry notification sent for %s", e.email)
     except Exception as exc:
         logger.error("Enquiry notification failed: %s", exc)

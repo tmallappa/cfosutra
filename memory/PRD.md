@@ -37,6 +37,9 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 9)
+- Added madhurya@sutraadvisors.com: enquiry email alerts now go to both founders (OWNER_EMAILS env); both emails shown in contact section and footer
+
 ## Changelog (2026-08-13, rev 8)
 - Author bylines: each article credited to Ranjini Karthik or Madhurya Shankar on the card meta row and on the article page
 

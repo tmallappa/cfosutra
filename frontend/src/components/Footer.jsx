@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { CALENDLY_URL, EMAIL, SERVICES, whatsappUrl } from "../data/content";
+import { CALENDLY_URL, EMAILS, SERVICES, whatsappUrl } from "../data/content";
 import { LogoMark } from "./Nav";
 
 export default function Footer() {
@@ -37,7 +37,9 @@ export default function Footer() {
               <ul className="space-y-3 text-sm text-paper/80">
                 <li><Link to="/pricing" className="hover:text-mint transition-colors duration-200" data-testid="footer-pricing-link">Pricing</Link></li>
                 <li><Link to="/#about" className="hover:text-mint transition-colors duration-200" data-testid="footer-about-link">About</Link></li>
-                <li><a href={`mailto:${EMAIL}`} className="hover:text-mint transition-colors duration-200" data-testid="footer-email-link">{EMAIL}</a></li>
+                {EMAILS.map((em) => (
+                  <li key={em}><a href={`mailto:${em}`} className="hover:text-mint transition-colors duration-200" data-testid={`footer-email-${em.split("@")[0]}`}>{em}</a></li>
+                ))}
                 <li>
                   <a href={whatsappUrl("Hello CFOSutra, I'd like to discuss your services.")} target="_blank" rel="noopener noreferrer" className="hover:text-mint transition-colors duration-200" data-testid="footer-whatsapp-link">
                     WhatsApp us

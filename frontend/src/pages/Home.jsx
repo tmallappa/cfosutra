@@ -8,7 +8,7 @@ import ArticleArt from "../components/ArticleArt";
 import EnquiryForm from "../components/EnquiryForm";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../components/ui/tabs";
 import {
-  CALENDLY_URL, EMAIL, TICKER_ROWS, SERVICES, OUTCOME_TABS, ARTICLES, RESOURCES, IMAGES,
+  CALENDLY_URL, EMAILS, TICKER_ROWS, SERVICES, OUTCOME_TABS, ARTICLES, RESOURCES, IMAGES,
 } from "../data/content";
 
 const Eyebrow = ({ children, light = false }) => (
@@ -359,9 +359,11 @@ function Contact() {
             <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" data-testid="contact-calendly-btn" className="inline-flex items-center gap-2 bg-green text-white text-sm font-medium px-7 py-4 rounded-sm hover:bg-green-mid transition-colors duration-200">
               Book a free 30-minute call <ArrowUpRight size={15} />
             </a>
-            <p className="font-mono text-xs text-ink-soft">
-              <a href={`mailto:${EMAIL}`} className="text-green hover:underline" data-testid="contact-email-link">{EMAIL}</a>
-              {" "}· Bengaluru, India
+            <p className="font-mono text-xs text-ink-soft space-x-3">
+              {EMAILS.map((em) => (
+                <a key={em} href={`mailto:${em}`} className="text-green hover:underline" data-testid={`contact-email-${em.split("@")[0]}`}>{em}</a>
+              ))}
+              <span>· Bengaluru, India</span>
             </p>
           </FadeUp>
         </div>

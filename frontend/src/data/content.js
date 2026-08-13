@@ -1,5 +1,6 @@
 export const CALENDLY_URL = "https://calendly.com/ranjini-sutraadvisors/30min";
 export const EMAIL = "ranjini@sutraadvisors.com";
+export const EMAILS = ["ranjini@sutraadvisors.com", "madhurya@sutraadvisors.com"];
 export const WHATSAPP_NUMBER = "917829237137";
 export const whatsappUrl = (msg) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
