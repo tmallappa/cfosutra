@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { api, formatApiError } from "../lib/api";
 import { Loader2, CheckCircle2 } from "lucide-react";
 
 const inputCls =
@@ -17,11 +16,18 @@ export default function EnquiryForm({ source = "website", dark = false, compact 
     e.preventDefault();
     setLoading(true);
     try {
-      await api.post("/enquiries", { ...form, source });
+      const body = new URLSearchParams({ "form-name": "enquiry", ...form, source });
+      const resp = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+      const previewHost = /localhost|preview\.emergentagent\.com/.test(window.location.hostname);
+      if (!resp.ok && !previewHost) throw new Error("Submission failed");
       setDone(true);
-      toast.success("Enquiry sent. We'll be in touch within one business day.");
+      toast.success(previewHost ? "Preview mode — on Netlify this lands in your Forms dashboard." : "Enquiry sent. We'll be in touch within one business day.");
     } catch (err) {
-      toast.error(formatApiError(err));
+      toast.error("Something went wrong. Please try again or email us directly.");
     } finally {
       setLoading(false);
     }
@@ -38,14 +44,16 @@ export default function EnquiryForm({ source = "website", dark = false, compact 
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4" data-testid="enquiry-form">
+    <form onSubmit={submit} className="space-y-4" data-testid="enquiry-form" data-netlify="true" name="enquiry">
+      <input type="hidden" name="form-name" value="enquiry" />
       <div className={compact ? "space-y-4" : "grid grid-cols-1 sm:grid-cols-2 gap-4"}>
-        <input required value={form.name} onChange={set("name")} placeholder="Name" className={inputCls} data-testid="enquiry-name-input" />
-        <input required type="email" value={form.email} onChange={set("email")} placeholder="Email" className={inputCls} data-testid="enquiry-email-input" />
-        <input value={form.phone} onChange={set("phone")} placeholder="Phone" className={inputCls} data-testid="enquiry-phone-input" />
-        <input value={form.company} onChange={set("company")} placeholder="Company" className={inputCls} data-testid="enquiry-company-input" />
+        <input required name="name" value={form.name} onChange={set("name")} placeholder="Name" className={inputCls} data-testid="enquiry-name-input" />
+        <input required type="email" name="email" value={form.email} onChange={set("email")} placeholder="Email" className={inputCls} data-testid="enquiry-email-input" />
+        <input name="phone" value={form.phone} onChange={set("phone")} placeholder="Phone" className={inputCls} data-testid="enquiry-phone-input" />
+        <input name="company" value={form.company} onChange={set("company")} placeholder="Company" className={inputCls} data-testid="enquiry-company-input" />
       </div>
       <textarea
+        name="need"
         value={form.need}
         onChange={set("need")}
         placeholder="What do you need? (e.g. monthly accounting, part-time CFO, fundraise support)"

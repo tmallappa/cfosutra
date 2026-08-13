@@ -14,8 +14,6 @@ import EsopTool from "./pages/EsopTool";
 import CashflowTool from "./pages/CashflowTool";
 import HealthCheck from "./pages/HealthCheck";
 import LandingPage from "./pages/LandingPage";
-import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard";
 
 function ScrollManager() {
   const location = useLocation();
@@ -81,8 +79,6 @@ function App() {
           <Route path="/resources/cashflow-forecast" element={<MarketingLayout><CashflowTool /></MarketingLayout>} />
           <Route path="/resources/health-check" element={<MarketingLayout><HealthCheck /></MarketingLayout>} />
           <Route path="/lp/:variant" element={<MarketingLayout><LandingPage /></MarketingLayout>} />
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
         <Toaster position="bottom-right" toastOptions={{ style: { background: "#0d2b1f", color: "#f7f6f2", border: "1px solid rgba(247,246,242,0.15)" } }} />
       </BrowserRouter>
