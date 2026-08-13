@@ -33,9 +33,15 @@
 - Admin: admin@cfosutra.com / CFOsutra#2025
 
 ## Pending / notes
-- WHATSAPP_NUMBER is a PLACEHOLDER (919876543210) — .md had no phone number; user must provide the real number (edit src/data/content.js)
+- WhatsApp number set to 7829237137 (917829237137) per client; email is ranjini@sutraadvisors.com
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
+
+## Changelog (2026-08-13, rev 2)
+- Deleted hero "Books closed by the 5th" card and "Outsourced Finance Team" tagline
+- Tighter section spacing, larger section eyebrows (text-sm)
+- Fluid design pass: rounded-2xl soft cards, removed hard bordered grids across home, pricing, services, tools
+- 9 article thumbnails (topic-matched Unsplash images) added to Insights cards
 
 ## Backlog
 - P0: Real WhatsApp number from client

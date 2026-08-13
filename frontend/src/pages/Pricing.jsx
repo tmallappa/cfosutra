@@ -8,7 +8,7 @@ import { CALENDLY_URL, TIERS, PRICING_FAQS, QUIZ, recommendTier, COMPLEXITY_NOTE
 function TierCard({ tier, recommended }) {
   return (
     <div
-      className={`relative flex flex-col h-full bg-white border rounded-sm p-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-sm ${
+      className={`relative flex flex-col h-full bg-white rounded-2xl p-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
         tier.highlight ? "border-green" : "border-rule"
       }`}
       data-testid={`tier-card-${tier.name.toLowerCase().replace(/[^a-z]+/g, "-")}`}
@@ -65,7 +65,7 @@ function Quiz({ onResult }) {
   const reset = () => { setStep(0); setAnswers([]); onResult(null); };
 
   return (
-    <div className="bg-white border border-rule rounded-sm p-8 lg:p-14" data-testid="pricing-quiz">
+    <div className="bg-white rounded-2xl p-8 lg:p-14" data-testid="pricing-quiz">
       <div className="flex items-center justify-between mb-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-soft">
           Question {step + 1} of {QUIZ.length}
@@ -85,7 +85,7 @@ function Quiz({ onResult }) {
                 key={opt}
                 onClick={() => answer(idx)}
                 data-testid={`quiz-option-${idx}`}
-                className="text-left border border-rule rounded-sm px-5 py-4 text-sm text-ink-mid hover:border-green hover:bg-green-lt/50 hover:text-ink transition-colors duration-200"
+                className="text-left rounded-xl bg-paper px-5 py-4 text-sm text-ink-mid hover:border-green hover:bg-green-lt/50 hover:text-ink transition-colors duration-200"
               >
                 {opt}
               </button>
@@ -106,9 +106,9 @@ export default function Pricing() {
   const [result, setResult] = useState(null);
 
   return (
-    <main className="pt-40 pb-24" data-testid="pricing-page">
+    <main className="pt-32 pb-16" data-testid="pricing-page">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-ink-mid mb-6">Transparent pricing</p>
+        <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">Transparent pricing</p>
         <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl tracking-tight text-ink mb-8">
           <RevealLine animateOnLoad>Simple tiers.</RevealLine>
           <RevealLine animateOnLoad delay={0.12}><span className="italic text-green">Right for your stage.</span></RevealLine>
@@ -121,7 +121,7 @@ export default function Pricing() {
           <Quiz onResult={(r) => { setResult(r); if (r !== null) setTimeout(() => document.getElementById("tiers")?.scrollIntoView({ behavior: "smooth", block: "start" }), 400); }} />
         </FadeUp>
 
-        <div id="tiers" className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16 scroll-mt-28">
+        <div id="tiers" className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14 scroll-mt-28">
           {TIERS.map((t, i) => (
             <FadeUp key={t.name} delay={i * 0.1} className="h-full">
               <TierCard tier={t} recommended={result === i} />
@@ -129,9 +129,9 @@ export default function Pricing() {
           ))}
         </div>
 
-        <FadeUp className="grid grid-cols-1 md:grid-cols-3 gap-px bg-rule border border-rule mb-24" >
+        <FadeUp className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16" >
           {COMPLEXITY_NOTES.map((n) => (
-            <div key={n.label} className="bg-paper p-8" data-testid={`complexity-${n.label.toLowerCase().replace(/[^a-z]+/g, "-")}`}>
+            <div key={n.label} className="bg-white rounded-2xl p-8" data-testid={`complexity-${n.label.toLowerCase().replace(/[^a-z]+/g, "-")}`}>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber mb-3">{n.label}</p>
               <p className="text-sm text-ink-mid leading-relaxed">{n.text}</p>
             </div>

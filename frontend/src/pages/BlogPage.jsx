@@ -13,7 +13,7 @@ export default function BlogPage() {
   const next = ARTICLES[(idx + 1) % ARTICLES.length];
 
   return (
-    <main className="pt-40 pb-24" data-testid={`blog-page-${slug}`}>
+    <main className="pt-32 pb-16" data-testid={`blog-page-${slug}`}>
       <article className="max-w-3xl mx-auto px-6">
         <FadeUp y={12}>
           <Link to="/#insights" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft hover:text-green transition-colors duration-200 mb-10" data-testid="blog-back-link">
@@ -38,7 +38,7 @@ export default function BlogPage() {
             </FadeUp>
           ))}
         </div>
-        <FadeUp className="mt-16 bg-forest grain relative rounded-sm p-10 text-center">
+        <FadeUp className="mt-16 bg-forest grain relative rounded-2xl p-10 text-center">
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-mint mb-4">CFOSutra</p>
           <p className="font-serif text-2xl text-paper mb-8">Want numbers like these working for <span className="italic">your</span> business?</p>
           <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" data-testid="blog-cta-btn" className="inline-flex items-center gap-2 bg-mint text-forest text-sm font-medium px-7 py-3.5 rounded-sm hover:bg-paper transition-colors duration-200">

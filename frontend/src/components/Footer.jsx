@@ -6,7 +6,7 @@ import { LogoMark } from "./Nav";
 export default function Footer() {
   return (
     <footer className="relative bg-forest text-paper grain overflow-hidden" data-testid="site-footer">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-24 lg:py-32">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-mint mb-6">Ready when you are</p>

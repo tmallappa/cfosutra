@@ -11,7 +11,7 @@ import {
 } from "../data/content";
 
 const Eyebrow = ({ children, light = false }) => (
-  <p className={`font-mono text-xs uppercase tracking-[0.25em] mb-6 ${light ? "text-mint" : "text-ink-mid"}`} data-testid="section-eyebrow">
+  <p className={`font-mono text-sm uppercase tracking-[0.25em] mb-5 ${light ? "text-mint" : "text-ink-mid"}`} data-testid="section-eyebrow">
     {children}
   </p>
 );
@@ -23,7 +23,7 @@ function Hero() {
   const imgY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
 
   return (
-    <section ref={ref} className="relative pt-40 pb-20 lg:pt-48 lg:pb-28 overflow-hidden" data-testid="hero-section">
+    <section ref={ref} className="relative pt-32 pb-12 lg:pt-36 lg:pb-16 overflow-hidden" data-testid="hero-section">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
         <div className="lg:col-span-7">
           <FadeUp y={16}>
@@ -36,11 +36,10 @@ function Hero() {
               <span className="italic text-green">for Growing Businesses</span>
             </RevealLine>
           </h1>
-          <FadeUp delay={0.5} y={20} className="mt-8 flex items-center gap-4">
+          <FadeUp delay={0.5} y={20} className="mt-8 flex items-center">
             <span className="inline-flex items-center gap-2 border border-green/30 bg-green-lt text-green font-mono text-[11px] uppercase tracking-[0.2em] px-4 py-2 rounded-full" data-testid="hero-ai-tag">
               <Sparkles size={13} /> Powered by AI
             </span>
-            <span className="text-sm text-ink-soft">The Outsourced Finance Team for Founder-Run Businesses</span>
           </FadeUp>
           <FadeUp delay={0.65} y={20} className="mt-10 flex flex-wrap items-center gap-4">
             <a
@@ -61,11 +60,7 @@ function Hero() {
           <FadeUp delay={0.4} y={40}>
             <motion.div style={{ y: imgY }} className="relative">
               <div className="absolute -top-4 -left-4 w-full h-full border border-green/30 rounded-sm" />
-              <img src={IMAGES.hero} alt="CFOSutra finance team workspace" className="relative w-full h-[420px] object-cover rounded-sm" data-testid="hero-image" />
-              <div className="absolute bottom-5 left-5 bg-paper/90 backdrop-blur-md border border-rule rounded-sm px-5 py-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">Books closed by</p>
-                <p className="font-serif text-3xl text-green">The 5th<span className="text-base text-ink-mid">, every month</span></p>
-              </div>
+              <img src={IMAGES.hero} alt="CFOSutra finance team workspace" className="relative w-full h-[420px] object-cover rounded-2xl" data-testid="hero-image" />
             </motion.div>
           </FadeUp>
         </div>
@@ -92,22 +87,22 @@ function Ticker() {
 
 function ServicesSection() {
   return (
-    <section id="services" className="py-24 lg:py-32" data-testid="services-section">
+    <section id="services" className="py-16 lg:py-20" data-testid="services-section">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <Eyebrow>What we do</Eyebrow>
         <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink mb-6">
           <RevealLine>Our Services.</RevealLine>
         </h2>
-        <FadeUp className="max-w-xl text-ink-mid leading-relaxed mb-16">
+        <FadeUp className="max-w-xl text-ink-mid leading-relaxed mb-10">
           Four service areas. Each one built around a specific set of needs. Click any to see the full detail.
         </FadeUp>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-rule border border-rule">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {SERVICES.map((s, i) => (
             <FadeUp key={s.slug} delay={i * 0.08} className="h-full">
               <Link
                 to={`/services/${s.slug}`}
                 data-testid={`service-card-${s.slug}`}
-                className="group flex flex-col h-full bg-paper hover:bg-white p-10 lg:p-12 transition-colors duration-300"
+                className="group flex flex-col h-full bg-white rounded-2xl p-9 lg:p-11 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <span className="font-mono text-xs text-ink-soft tracking-[0.2em] mb-8">{s.num}</span>
                 <h3 className="font-serif text-3xl text-ink mb-4 group-hover:text-green transition-colors duration-300">{s.title}</h3>
@@ -133,9 +128,9 @@ function OutcomePanel({ tab }) {
   const maxBar = Math.max(...tab.bars.items.map(([, v]) => v));
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-8 grid grid-cols-2 gap-px bg-rule border border-rule rounded-sm overflow-hidden">
+      <div className="lg:col-span-8 grid grid-cols-2 gap-4">
         {tab.metrics.map((m) => (
-          <div key={m.label} className="bg-white p-6 lg:p-8" data-testid={`metric-${m.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
+          <div key={m.label} className="bg-paper rounded-2xl p-6 lg:p-8" data-testid={`metric-${m.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft mb-3">{m.label}</p>
             <p className="font-serif text-3xl lg:text-4xl text-ink">{m.value}</p>
             <p className={`mt-2 inline-flex items-center gap-1 text-xs font-medium ${m.up ? "text-green" : "text-amber"}`}>
@@ -167,7 +162,7 @@ function OutcomePanel({ tab }) {
             ))}
           </div>
         </div>
-        <div className="bg-forest grain relative text-paper rounded-sm p-6">
+        <div className="bg-forest grain relative text-paper rounded-2xl p-6">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint mb-5">{tab.extra.title}</p>
           <div className="space-y-3">
             {tab.extra.items.map(([k, v]) => (
@@ -185,10 +180,10 @@ function OutcomePanel({ tab }) {
 
 function Outcomes() {
   return (
-    <section className="py-24 lg:py-32 bg-white border-y border-rule" data-testid="outcomes-section">
+    <section className="py-16 lg:py-20 bg-white" data-testid="outcomes-section">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <Eyebrow>What clients see</Eyebrow>
-        <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink mb-16">
+        <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink mb-10">
           <RevealLine>Your numbers, <span className="italic text-green">working for you.</span></RevealLine>
         </h2>
         <FadeUp>
@@ -226,10 +221,10 @@ const DIFFERENTIATORS = [
 
 function About() {
   return (
-    <section id="about" className="py-24 lg:py-32" data-testid="about-section">
+    <section id="about" className="py-16 lg:py-20" data-testid="about-section">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <Eyebrow>Who we are</Eyebrow>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-6">
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink mb-10">
               <RevealLine>The Team Behind</RevealLine>
@@ -282,25 +277,30 @@ function About() {
 
 function Insights() {
   return (
-    <section id="insights" className="py-24 lg:py-32 bg-green-lt/40 border-y border-rule" data-testid="insights-section">
+    <section id="insights" className="py-16 lg:py-20 bg-green-lt/40" data-testid="insights-section">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <Eyebrow>From Our Experience Working with Clients</Eyebrow>
-        <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink mb-16">
+        <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink mb-10">
           <RevealLine>Insights.</RevealLine>
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-rule border border-rule">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {ARTICLES.map((a, i) => (
             <FadeUp key={a.slug} delay={(i % 3) * 0.08} className="h-full">
-              <Link to={`/insights/${a.slug}`} data-testid={`article-card-${a.slug}`} className="group flex flex-col h-full bg-paper hover:bg-white p-8 transition-colors duration-300">
-                <div className="flex items-center justify-between mb-6">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-green">{a.tag}</span>
-                  <span className="font-mono text-[10px] text-ink-soft">{a.readTime}</span>
+              <Link to={`/insights/${a.slug}`} data-testid={`article-card-${a.slug}`} className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <div className="h-44 overflow-hidden">
+                  <img src={a.image} alt={a.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-testid={`article-thumb-${a.slug}`} />
                 </div>
-                <h3 className="font-serif text-xl leading-snug text-ink mb-3 group-hover:text-green transition-colors duration-300 flex-none">{a.title}</h3>
-                <p className="text-sm text-ink-mid leading-relaxed flex-1">{a.excerpt}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-green uppercase tracking-wider">
-                  Read <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
+                <div className="flex flex-col flex-1 p-7">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-green">{a.tag}</span>
+                    <span className="font-mono text-[10px] text-ink-soft">{a.readTime}</span>
+                  </div>
+                  <h3 className="font-serif text-xl leading-snug text-ink mb-3 group-hover:text-green transition-colors duration-300 flex-none">{a.title}</h3>
+                  <p className="text-sm text-ink-mid leading-relaxed flex-1">{a.excerpt}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-green uppercase tracking-wider">
+                    Read <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
               </Link>
             </FadeUp>
           ))}
@@ -312,16 +312,16 @@ function Insights() {
 
 function Resources() {
   return (
-    <section id="resources" className="py-24 lg:py-32" data-testid="resources-section">
+    <section id="resources" className="py-16 lg:py-20" data-testid="resources-section">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <Eyebrow>Founder's toolkit</Eyebrow>
-        <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink mb-16">
+        <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink mb-10">
           <RevealLine><span className="italic text-green">Try Our Free Tools.</span></RevealLine>
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {RESOURCES.map((r, i) => (
             <FadeUp key={r.slug} delay={i * 0.1} className="h-full">
-              <Link to={r.slug} data-testid={`resource-card-${r.slug.split("/").pop()}`} className="group flex flex-col h-full bg-white border border-rule rounded-sm p-10 hover:border-green/50 hover:-translate-y-1 hover:shadow-sm transition-all duration-300">
+              <Link to={r.slug} data-testid={`resource-card-${r.slug.split("/").pop()}`} className="group flex flex-col h-full bg-white rounded-2xl p-9 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                 <div className="flex items-center justify-between mb-8">
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">{r.kind}</span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-green bg-green-lt px-3 py-1 rounded-full">{r.status}</span>
@@ -349,8 +349,8 @@ function Resources() {
 
 function Contact() {
   return (
-    <section id="contact" className="py-24 lg:py-32 bg-white border-t border-rule" data-testid="contact-section">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-16">
+    <section id="contact" className="py-16 lg:py-20 bg-white" data-testid="contact-section">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
           <Eyebrow>Contact</Eyebrow>
           <h2 className="font-serif text-4xl sm:text-5xl tracking-tight text-ink mb-6">
@@ -372,7 +372,7 @@ function Contact() {
         </div>
         <div className="lg:col-span-7">
           <FadeUp delay={0.15}>
-            <div className="bg-paper border border-rule rounded-sm p-8 lg:p-12">
+            <div className="bg-paper rounded-2xl p-8 lg:p-12">
               <EnquiryForm source="contact-section" />
             </div>
           </FadeUp>

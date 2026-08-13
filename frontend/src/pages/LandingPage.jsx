@@ -17,11 +17,11 @@ export default function LandingPage() {
   if (!lp) return <Navigate to="/" replace />;
 
   return (
-    <main className="pt-40 pb-24" data-testid={`lp-${variant}`}>
+    <main className="pt-32 pb-16" data-testid={`lp-${variant}`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-16">
         <div className="lg:col-span-7">
           <FadeUp y={14}>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-ink-mid mb-6">{lp.eyebrow}</p>
+            <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">{lp.eyebrow}</p>
           </FadeUp>
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.04] text-ink mb-8">
             <RevealLine animateOnLoad>{lp.headline[0]}</RevealLine>
@@ -47,7 +47,7 @@ export default function LandingPage() {
         </div>
         <div className="lg:col-span-5">
           <FadeUp delay={0.15}>
-            <div className="bg-white border border-rule rounded-sm p-8 lg:p-10 lg:sticky lg:top-28">
+            <div className="bg-white rounded-2xl p-8 lg:p-10 lg:sticky lg:top-28">
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-green mb-3">Get a callback</p>
               <h2 className="font-serif text-2xl text-ink mb-8">Tell us what you need.</h2>
               <EnquiryForm source={`lp-${variant}`} compact />

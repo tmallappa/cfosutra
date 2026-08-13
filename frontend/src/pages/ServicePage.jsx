@@ -11,14 +11,14 @@ export default function ServicePage() {
   const others = SERVICES.filter((s) => s.slug !== slug);
 
   return (
-    <main className="pt-40 pb-24" data-testid={`service-page-${slug}`}>
+    <main className="pt-32 pb-16" data-testid={`service-page-${slug}`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <FadeUp y={12}>
           <Link to="/#services" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft hover:text-green transition-colors duration-200 mb-10" data-testid="service-back-link">
             <ArrowLeft size={13} /> All services
           </Link>
         </FadeUp>
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-ink-mid mb-6">Service area {service.num}</p>
+        <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">Service area {service.num}</p>
         <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl tracking-tight text-ink mb-8">
           <RevealLine animateOnLoad>{service.headline[0]}</RevealLine>
           <RevealLine animateOnLoad delay={0.12}><span className="italic text-green">{service.headline[1]}</span></RevealLine>
@@ -42,7 +42,7 @@ export default function ServicePage() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-16">
           <div className="lg:col-span-5">
             <h2 className="font-serif text-3xl text-ink mb-4">Talk to us about <span className="italic text-green">{service.title.toLowerCase()}.</span></h2>
             <p className="text-sm text-ink-mid leading-relaxed mb-8">Tell us where you are and what's not working. We'll come back with a point of view — not a pitch deck.</p>
@@ -50,16 +50,16 @@ export default function ServicePage() {
               Book a free call <ArrowUpRight size={15} />
             </a>
           </div>
-          <div className="lg:col-span-7 bg-white border border-rule rounded-sm p-8 lg:p-10">
+          <div className="lg:col-span-7 bg-white rounded-2xl p-8 lg:p-10">
             <EnquiryForm source={`service-${slug}`} compact />
           </div>
         </div>
 
-        <div className="mt-24">
+        <div className="mt-16">
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-ink-soft mb-8">Also explore</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-rule border border-rule">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {others.map((s) => (
-              <Link key={s.slug} to={`/services/${s.slug}`} data-testid={`service-related-${s.slug}`} className="group bg-paper hover:bg-white p-8 transition-colors duration-300">
+              <Link key={s.slug} to={`/services/${s.slug}`} data-testid={`service-related-${s.slug}`} className="group bg-white rounded-2xl p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                 <span className="font-mono text-[10px] text-ink-soft tracking-[0.2em]">{s.num}</span>
                 <h3 className="font-serif text-xl text-ink mt-3 mb-6 group-hover:text-green transition-colors duration-300">{s.title}</h3>
                 <span className="inline-flex items-center gap-2 text-xs font-medium text-green">

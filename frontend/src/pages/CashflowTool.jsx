@@ -26,14 +26,14 @@ export default function CashflowTool() {
   });
 
   return (
-    <main className="pt-40 pb-24" data-testid="cashflow-tool-page">
+    <main className="pt-32 pb-16" data-testid="cashflow-tool-page">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <FadeUp y={12}>
           <Link to="/#resources" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft hover:text-green transition-colors duration-200 mb-10" data-testid="tool-back-link">
             <ArrowLeft size={13} /> All resources
           </Link>
         </FadeUp>
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-ink-mid mb-6">Working model &amp; guide · Free</p>
+        <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">Working model &amp; guide · Free</p>
         <h1 className="font-serif text-5xl sm:text-6xl tracking-tight text-ink mb-6">
           <RevealLine animateOnLoad>13-Week Cash Flow <span className="italic text-green">Forecast.</span></RevealLine>
         </h1>
@@ -41,7 +41,7 @@ export default function CashflowTool() {
           The exact model CFOSutra builds for every client. One quarter, week by week, updated every Monday. Below is a working mockup with real-shaped data — and the AR aging schedule that feeds it.
         </FadeUp>
 
-        <FadeUp className="bg-white border border-rule rounded-sm overflow-hidden mb-8">
+        <FadeUp className="bg-white rounded-2xl overflow-hidden mb-8">
           <div className="px-8 pt-8 pb-4 flex items-center justify-between">
             <h2 className="font-serif text-2xl text-ink">The 13-week tracker</h2>
             <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber"><AlertTriangle size={12} /> Amber = crunch week</span>
@@ -84,7 +84,7 @@ export default function CashflowTool() {
         </FadeUp>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-          <FadeUp className="lg:col-span-7 bg-white border border-rule rounded-sm p-8">
+          <FadeUp className="lg:col-span-7 bg-white rounded-2xl p-8">
             <h2 className="font-serif text-2xl text-ink mb-2">AR aging schedule</h2>
             <p className="text-xs text-ink-soft mb-6">Feeds the inflow rows above. Every receivable has an expected collection week — and an owner.</p>
             <div className="overflow-x-auto" data-testid="ar-aging-table">
@@ -119,7 +119,7 @@ export default function CashflowTool() {
             </div>
           </FadeUp>
           <FadeUp delay={0.1} className="lg:col-span-5">
-            <div className="bg-forest grain relative rounded-sm p-8 text-paper h-full flex flex-col">
+            <div className="bg-forest grain relative rounded-2xl p-8 text-paper h-full flex flex-col">
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-mint mb-6">How to read it</p>
               <ul className="space-y-5 text-sm text-paper/80 leading-relaxed flex-1">
                 <li><span className="text-mint font-medium">01 —</span> Update every Monday. Actuals replace forecasts; the quarter rolls forward.</li>

@@ -29,14 +29,14 @@ export default function EsopTool() {
   }
 
   return (
-    <main className="pt-40 pb-24" data-testid="esop-tool-page">
+    <main className="pt-32 pb-16" data-testid="esop-tool-page">
       <div className="max-w-6xl mx-auto px-6 lg:px-10">
         <FadeUp y={12}>
           <Link to="/#resources" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft hover:text-green transition-colors duration-200 mb-10" data-testid="tool-back-link">
             <ArrowLeft size={13} /> All resources
           </Link>
         </FadeUp>
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-ink-mid mb-6">Interactive toolkit · Free</p>
+        <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">Interactive toolkit · Free</p>
         <h1 className="font-serif text-5xl sm:text-6xl tracking-tight text-ink mb-6">
           <RevealLine animateOnLoad>ESOP <span className="italic text-green">Sutra Toolkit.</span></RevealLine>
         </h1>
@@ -45,7 +45,7 @@ export default function EsopTool() {
         </FadeUp>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <FadeUp className="lg:col-span-5 bg-white border border-rule rounded-sm p-8 space-y-6">
+          <FadeUp className="lg:col-span-5 bg-white rounded-2xl p-8 space-y-6">
             <div>
               <label className={labelCls}>Company valuation (₹ Cr)</label>
               <input type="number" min="1" value={valuation} onChange={(e) => setValuation(+e.target.value || 0)} className={inputCls} data-testid="esop-valuation-input" />
@@ -75,20 +75,20 @@ export default function EsopTool() {
           </FadeUp>
 
           <FadeUp delay={0.1} className="lg:col-span-7 space-y-6">
-            <div className="grid grid-cols-2 gap-px bg-rule border border-rule rounded-sm overflow-hidden">
+            <div className="grid grid-cols-2 gap-4">
               {[
                 ["Value per share", inr(pricePerShare)],
                 ["Your ownership", `${ownership.toFixed(3)}%`],
                 ["Grant value today", inr(grantValue)],
                 ["Net gain after exercise", inr(netValue)],
               ].map(([k, v]) => (
-                <div key={k} className="bg-white p-7" data-testid={`esop-output-${k.toLowerCase().replace(/[^a-z]+/g, "-")}`}>
+                <div key={k} className="bg-white rounded-2xl p-7" data-testid={`esop-output-${k.toLowerCase().replace(/[^a-z]+/g, "-")}`}>
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft mb-2">{k}</p>
                   <p className="font-serif text-2xl lg:text-3xl text-green">{v}</p>
                 </div>
               ))}
             </div>
-            <div className="bg-white border border-rule rounded-sm p-8">
+            <div className="bg-white rounded-2xl p-8">
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft mb-6">Vesting schedule · {years} years · {cliff}-year cliff</p>
               <div className="space-y-3">
                 {schedule.map((s) => (

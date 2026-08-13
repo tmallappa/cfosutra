@@ -27,14 +27,14 @@ export default function HealthCheck() {
   const reset = () => { setStep(0); setAnswers([]); };
 
   return (
-    <main className="pt-40 pb-24" data-testid="health-check-page">
+    <main className="pt-32 pb-16" data-testid="health-check-page">
       <div className="max-w-3xl mx-auto px-6">
         <FadeUp y={12}>
           <Link to="/#resources" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft hover:text-green transition-colors duration-200 mb-10" data-testid="tool-back-link">
             <ArrowLeft size={13} /> All resources
           </Link>
         </FadeUp>
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-ink-mid mb-6">Interactive self-assessment · 5 minutes</p>
+        <p className="font-mono text-sm uppercase tracking-[0.25em] text-ink-mid mb-5">Interactive self-assessment · 5 minutes</p>
         <h1 className="font-serif text-5xl sm:text-6xl tracking-tight text-ink mb-6">
           <RevealLine animateOnLoad>Finance Function <span className="italic text-green">Health Check.</span></RevealLine>
         </h1>
@@ -44,7 +44,7 @@ export default function HealthCheck() {
 
         {!done ? (
           <FadeUp>
-            <div className="bg-white border border-rule rounded-sm p-8 lg:p-12" data-testid="health-quiz">
+            <div className="bg-white rounded-2xl p-8 lg:p-12" data-testid="health-quiz">
               <div className="flex items-center justify-between mb-8">
                 <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-soft">Question {step + 1} of {HEALTH_QUESTIONS.length}</p>
                 <div className="flex gap-1">
@@ -57,10 +57,10 @@ export default function HealthCheck() {
                 <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.3 }}>
                   <h2 className="font-serif text-2xl lg:text-3xl text-ink leading-snug mb-10" data-testid="health-question">{HEALTH_QUESTIONS[step].q}</h2>
                   <div className="grid grid-cols-2 gap-4">
-                    <button onClick={() => answer(true)} data-testid="health-yes-btn" className="border border-green/40 bg-green-lt/40 rounded-sm px-6 py-5 font-medium text-green hover:bg-green-lt transition-colors duration-200">
+                    <button onClick={() => answer(true)} data-testid="health-yes-btn" className="bg-green-lt/40 rounded-xl px-6 py-5 font-medium text-green hover:bg-green-lt transition-colors duration-200">
                       Yes
                     </button>
-                    <button onClick={() => answer(false)} data-testid="health-no-btn" className="border border-rule rounded-sm px-6 py-5 font-medium text-ink-mid hover:bg-paper transition-colors duration-200">
+                    <button onClick={() => answer(false)} data-testid="health-no-btn" className="bg-white rounded-xl px-6 py-5 font-medium text-ink-mid hover:bg-paper transition-colors duration-200">
                       No / Not sure
                     </button>
                   </div>
@@ -70,7 +70,7 @@ export default function HealthCheck() {
           </FadeUp>
         ) : (
           <FadeUp>
-            <div className="bg-white border border-rule rounded-sm p-8 lg:p-12 mb-8" data-testid="health-result">
+            <div className="bg-white rounded-2xl p-8 lg:p-12 mb-8" data-testid="health-result">
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-soft mb-4">Your score</p>
               <div className="flex items-end gap-4 mb-4">
                 <span className="font-serif text-7xl text-ink leading-none" data-testid="health-score">{score}</span>
@@ -85,7 +85,7 @@ export default function HealthCheck() {
 
             <div className="space-y-3 mb-10">
               {HEALTH_QUESTIONS.map((q, i) => (
-                <div key={i} className={`border rounded-sm p-6 ${answers[i] ? "border-rule bg-green-lt/30" : "border-amber/40 bg-white"}`} data-testid={`health-item-${i}`}>
+                <div key={i} className={`rounded-xl p-6 ${answers[i] ? "bg-green-lt/30" : "bg-white"}`} data-testid={`health-item-${i}`}>
                   <div className="flex items-start gap-3">
                     {answers[i] ? <CheckCircle2 size={17} className="text-green mt-1 flex-none" /> : <XCircle size={17} className="text-amber mt-1 flex-none" />}
                     <div>
