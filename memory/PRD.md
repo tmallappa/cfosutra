@@ -37,6 +37,10 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 13)
+- Ticker removed: replaced with a calm static services index (all 18 services as a dot-separated line under the hero)
+- 4 generated service illustrations (same editorial style) added to service cards on Home and as banners on service detail pages
+
 ## Changelog (2026-08-13, rev 12)
 - Hero photo replaced with generated editorial illustration (/public/images/hero-illustration.png) matching the founders-portrait art style; hero headline reduced one size step; tagline switched to sans (CTA-style); ticker switched to lean light sans
 

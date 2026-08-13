@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import Marquee from "react-fast-marquee";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Sparkles, TrendingUp, TrendingDown } from "lucide-react";
 import { RevealLine, FadeUp } from "../components/Reveal";
@@ -70,18 +69,22 @@ function Hero() {
   );
 }
 
-function Ticker() {
+function ServicesIndex() {
+  const items = TICKER_ROWS.flat();
   return (
-    <div className="py-8 space-y-5 overflow-hidden" data-testid="services-ticker">
-      {TICKER_ROWS.map((row, i) => (
-        <Marquee key={i} speed={16 + i * 5} direction={i === 1 ? "right" : "left"} gradient={false} pauseOnHover>
-          {row.map((item) => (
-            <span key={item} className="mx-7 font-sans font-light text-lg sm:text-xl text-ink-soft whitespace-nowrap">
-              {item} <span className="text-green/40 mx-5">·</span>
-            </span>
-          ))}
-        </Marquee>
-      ))}
+    <div className="py-10 border-b border-rule" data-testid="services-ticker">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <FadeUp>
+          <p className="text-center font-light text-base sm:text-lg text-ink-soft leading-loose max-w-5xl mx-auto">
+            {items.map((item, i) => (
+              <span key={item}>
+                <span className="text-ink-mid hover:text-green transition-colors duration-200">{item}</span>
+                {i < items.length - 1 && <span className="text-green/40 mx-3">·</span>}
+              </span>
+            ))}
+          </p>
+        </FadeUp>
+      </div>
     </div>
   );
 }
@@ -103,9 +106,13 @@ function ServicesSection() {
               <Link
                 to={`/services/${s.slug}`}
                 data-testid={`service-card-${s.slug}`}
-                className="group flex flex-col h-full bg-white rounded-2xl p-9 lg:p-11 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
-                <span className="font-mono text-xs text-ink-soft tracking-[0.2em] mb-8">{s.num}</span>
+                <div className="h-44 overflow-hidden">
+                  <img src={`/images/service-${s.slug}.png`} alt={`${s.title} illustration`} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-testid={`service-illustration-${s.slug}`} />
+                </div>
+                <div className="flex flex-col flex-1 p-9 lg:p-10">
+                <span className="font-mono text-xs text-ink-soft tracking-[0.2em] mb-6">{s.num}</span>
                 <h3 className="font-serif text-3xl text-ink mb-4 group-hover:text-green transition-colors duration-300">{s.title}</h3>
                 <p className="text-sm text-ink-mid leading-relaxed mb-8 flex-1">{s.desc}</p>
                 <div className="flex flex-wrap gap-2 mb-8">
@@ -116,6 +123,7 @@ function ServicesSection() {
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-green">
                   Explore <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1.5" />
                 </span>
+                </div>
               </Link>
             </FadeUp>
           ))}
@@ -383,7 +391,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <Ticker />
+      <ServicesIndex />
       <ServicesSection />
       <Outcomes />
       <About />

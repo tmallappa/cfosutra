@@ -24,10 +24,13 @@ export default function ServicePage() {
           <RevealLine animateOnLoad delay={0.12}><span className="italic text-green">{service.headline[1]}</span></RevealLine>
         </h1>
         <FadeUp className="max-w-2xl text-ink-mid leading-relaxed text-lg mb-10">{service.sub}</FadeUp>
-        <FadeUp delay={0.1} className="flex flex-wrap gap-2 mb-20">
+        <FadeUp delay={0.1} className="flex flex-wrap gap-2 mb-10">
           {service.allPills.map((p) => (
             <span key={p} className="text-[11px] font-mono uppercase tracking-wider bg-green-lt text-green px-4 py-1.5 rounded-full">{p}</span>
           ))}
+        </FadeUp>
+        <FadeUp delay={0.15} className="mb-16">
+          <img src={`/images/service-${slug}.png`} alt={`${service.title} illustration`} className="w-full h-64 sm:h-80 object-cover rounded-2xl" data-testid="service-hero-image" />
         </FadeUp>
 
         <div className="border-t border-rule">
