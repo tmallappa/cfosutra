@@ -37,6 +37,9 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 5)
+- Founders portrait: generated editorial illustration from the two real photos (Gemini Nano Banana via EMERGENT_LLM_KEY) — Ranjini seated, Madhurya standing beside, brand palette; saved to /public/images/founders-portrait.png and used in About
+
 ## Changelog (2026-08-13, rev 4)
 - Section eyebrows enlarged to text-lg across all pages
 - SEO/ads: Google Ads gtag (AW-18341378942) live in index.html, FAQ JSON-LD schema on /pricing, llms.txt + favicon.svg (ledger mark) in /public, title & meta description set

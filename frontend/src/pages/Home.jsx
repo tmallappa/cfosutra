@@ -246,8 +246,8 @@ function About() {
           <div className="lg:col-span-6">
             <FadeUp delay={0.1}>
               <div className="relative">
-                <img src={IMAGES.founders} alt="CFOSutra founders" className="w-full h-72 object-cover rounded-sm" data-testid="founders-image" />
-                <div className="absolute -bottom-6 left-6 bg-white border border-rule rounded-sm px-6 py-4 shadow-sm">
+                <img src="/images/founders-portrait.png" alt="Illustrated portrait of CFOSutra founders Ranjini Karthik and Madhurya Shankar" className="w-full rounded-2xl" data-testid="founders-image" />
+                <div className="absolute -bottom-6 left-6 bg-white rounded-xl px-6 py-4 shadow-md">
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft mb-1">Founders</p>
                   <p className="font-serif text-xl text-ink">Ranjini Karthik · Madhurya Shankar</p>
                 </div>
