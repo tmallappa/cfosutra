@@ -37,6 +37,10 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 16)
+- All realistic imagery removed: hero and service banners are now pure abstract SVG compositions (AbstractScene.jsx) — layered area charts, bars, Venn circles, node networks in brand palette; founders portrait is the only human imagery on the site
+- Ticker restored as a single-line CSS marquee (all 18 services, one drifting line, pause on hover)
+
 ## Changelog (2026-08-13, rev 15)
 - Service cards grid is 2-column on mobile (compact cards: number, title, Explore link; description and pills show from sm up)
 

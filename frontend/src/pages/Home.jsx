@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion
 import { ArrowRight, ArrowUpRight, Sparkles, TrendingUp, TrendingDown } from "lucide-react";
 import { RevealLine, FadeUp } from "../components/Reveal";
 import ArticleArt from "../components/ArticleArt";
+import AbstractScene from "../components/AbstractScene";
 import EnquiryForm from "../components/EnquiryForm";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../components/ui/tabs";
 import {
@@ -60,7 +61,7 @@ function Hero() {
           <FadeUp delay={0.4} y={40}>
             <motion.div style={{ y: imgY }} className="relative">
               <div className="absolute -top-4 -left-4 w-full h-full border border-green/30 rounded-sm" />
-              <img src="/images/hero-illustration.png" alt="Illustration of CFOSutra advisors reviewing financial charts" className="relative w-full h-[420px] object-cover rounded-2xl" data-testid="hero-image" />
+              <AbstractScene variant="hero" className="relative w-full h-[420px] rounded-2xl" data-testid="hero-image" />
             </motion.div>
           </FadeUp>
         </div>
@@ -70,20 +71,16 @@ function Hero() {
 }
 
 function ServicesIndex() {
-  const items = TICKER_ROWS.flat();
+  const items = [...TICKER_ROWS.flat(), ...TICKER_ROWS.flat()];
   return (
-    <div className="py-10 border-b border-rule" data-testid="services-ticker">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <FadeUp>
-          <p className="text-center font-light text-base sm:text-lg text-ink-soft leading-loose max-w-5xl mx-auto">
-            {items.map((item, i) => (
-              <span key={item}>
-                <span className="text-ink-mid hover:text-green transition-colors duration-200">{item}</span>
-                {i < items.length - 1 && <span className="text-green/40 mx-3">·</span>}
-              </span>
-            ))}
-          </p>
-        </FadeUp>
+    <div className="py-6 border-b border-rule overflow-hidden" data-testid="services-ticker">
+      <div className="ticker-track">
+        {items.map((item, i) => (
+          <span key={i} className="font-sans font-light text-lg text-ink-soft whitespace-nowrap">
+            <span className="text-ink-mid">{item}</span>
+            <span className="text-green/40 mx-6">·</span>
+          </span>
+        ))}
       </div>
     </div>
   );

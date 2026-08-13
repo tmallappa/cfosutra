@@ -95,3 +95,16 @@
 .lenis.lenis-smooth {
     scroll-behavior: auto !important;
 }
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 55s linear infinite;
+}
+.ticker-track:hover {
+    animation-play-state: paused;
+}
+@keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
