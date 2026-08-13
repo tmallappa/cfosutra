@@ -4,6 +4,7 @@ import Marquee from "react-fast-marquee";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Sparkles, TrendingUp, TrendingDown } from "lucide-react";
 import { RevealLine, FadeUp } from "../components/Reveal";
+import ArticleArt from "../components/ArticleArt";
 import EnquiryForm from "../components/EnquiryForm";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../components/ui/tabs";
 import {
@@ -288,7 +289,9 @@ function Insights() {
             <FadeUp key={a.slug} delay={(i % 3) * 0.08} className="h-full">
               <Link to={`/insights/${a.slug}`} data-testid={`article-card-${a.slug}`} className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                 <div className="h-44 overflow-hidden">
-                  <img src={a.image} alt={a.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-testid={`article-thumb-${a.slug}`} />
+                  <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
+                    <ArticleArt slug={a.slug} data-testid={`article-thumb-${a.slug}`} />
+                  </div>
                 </div>
                 <div className="flex flex-col flex-1 p-7">
                   <div className="flex items-center justify-between mb-4">

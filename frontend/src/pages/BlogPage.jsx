@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
 import { RevealLine, FadeUp } from "../components/Reveal";
+import ArticleArt from "../components/ArticleArt";
 import { ARTICLES, CALENDLY_URL } from "../data/content";
 import { ARTICLE_BODIES } from "../data/articles";
 
@@ -27,8 +28,11 @@ export default function BlogPage() {
         <h1 className="font-serif text-4xl sm:text-5xl tracking-tight leading-tight text-ink mb-8" data-testid="blog-title">
           <RevealLine animateOnLoad>{article.title}</RevealLine>
         </h1>
-        <FadeUp className="font-serif text-xl italic text-ink-mid leading-relaxed mb-12 border-l-2 border-green pl-6">
+        <FadeUp className="font-serif text-xl italic text-ink-mid leading-relaxed mb-10 border-l-2 border-green pl-6">
           {article.excerpt}
+        </FadeUp>
+        <FadeUp className="mb-12">
+          <ArticleArt slug={slug} className="h-56 sm:h-72 rounded-2xl" />
         </FadeUp>
         <div className="space-y-12">
           {body.map((section, i) => (

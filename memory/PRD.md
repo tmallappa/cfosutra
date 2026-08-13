@@ -37,6 +37,10 @@
 - Favicon, Google Ads tag (AW-18341378942), llms.txt, FAQ schema not yet added
 - Blog bodies are editorial paraphrases (content doc had titles/excerpts only)
 
+## Changelog (2026-08-13, rev 3)
+- Article thumbnails are now generated minimalist art (ArticleArt.jsx): per-article theme (letterforms, equity pie, growth bars, cash waves) in brand palette with ledger-line motif; same art used as cover on blog pages
+- Lead email alerts live: every enquiry triggers a branded notification to ranjini@sutraadvisors.com via Emergent managed Resend (reply-to set to enquirer). Verified in logs.
+
 ## Changelog (2026-08-13, rev 2)
 - Deleted hero "Books closed by the 5th" card and "Outsourced Finance Team" tagline
 - Tighter section spacing, larger section eyebrows (text-sm)
