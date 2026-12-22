@@ -47,13 +47,13 @@ export default function EnquiryForm({ source = "website", dark = false, compact 
     <form onSubmit={submit} className="space-y-4" data-testid="enquiry-form" data-netlify="true" name="enquiry">
       <input type="hidden" name="form-name" value="enquiry" />
       <div className={compact ? "space-y-4" : "grid grid-cols-1 sm:grid-cols-2 gap-4"}>
-        <input required name="name" value={form.name} onChange={set("name")} placeholder="Name" className={inputCls} data-testid="enquiry-name-input" />
-        <input required type="email" name="email" value={form.email} onChange={set("email")} placeholder="Email" className={inputCls} data-testid="enquiry-email-input" />
-        <input name="phone" value={form.phone} onChange={set("phone")} placeholder="Phone" className={inputCls} data-testid="enquiry-phone-input" />
-        <input name="company" value={form.company} onChange={set("company")} placeholder="Company" className={inputCls} data-testid="enquiry-company-input" />
+        <input required name="name" aria-label="Name" autoComplete="name" value={form.name} onChange={set("name")} placeholder="Name" className={inputCls} data-testid="enquiry-name-input" />
+        <input required type="email" name="email" aria-label="Email" autoComplete="email" value={form.email} onChange={set("email")} placeholder="Email" className={inputCls} data-testid="enquiry-email-input" />
+        <input name="phone" aria-label="Phone" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="Phone" className={inputCls} data-testid="enquiry-phone-input" />
+        <input name="company" aria-label="Company" autoComplete="organization" value={form.company} onChange={set("company")} placeholder="Company" className={inputCls} data-testid="enquiry-company-input" />
       </div>
       <textarea
-        name="need"
+        name="need" aria-label="What do you need?"
         value={form.need}
         onChange={set("need")}
         placeholder="What do you need? (e.g. monthly accounting, part-time CFO, fundraise support)"

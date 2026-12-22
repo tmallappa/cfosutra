@@ -14,6 +14,36 @@ import EsopTool from "./pages/EsopTool";
 import CashflowTool from "./pages/CashflowTool";
 import HealthCheck from "./pages/HealthCheck";
 import LandingPage from "./pages/LandingPage";
+import * as content from "./data/content";
+import { ARTICLE_BODIES } from "./data/articles";
+import { createSite, ORIGIN } from "./data/site-pages";
+
+const { pages } = createSite(content, ARTICLE_BODIES);
+function PageMetadata() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const page = pages.find(p => p.path === (pathname.replace(/\/$/, "") || "/"));
+    if (!page) return;
+    document.title = page.title;
+    const setMeta = (key, name, value) => {
+      let el = document.head.querySelector(`meta[${key}="${name}"]`);
+      if (!el) { el = document.createElement("meta"); el.setAttribute(key,name); document.head.appendChild(el); }
+      el.content = value;
+    };
+    setMeta("name","description",page.description);
+    setMeta("name","robots",page.index?"index,follow":"noindex,follow");
+    setMeta("property","og:title",page.title);
+    setMeta("property","og:description",page.description);
+    setMeta("property","og:url",ORIGIN+page.path);
+    let canonical = document.getElementById("site-canonical");
+    if (!canonical) { canonical = document.createElement("link"); canonical.id="site-canonical"; canonical.rel="canonical"; document.head.appendChild(canonical); }
+    canonical.href=ORIGIN+page.path;
+    let schema = document.getElementById("site-schema");
+    if (!schema) { schema=document.createElement("script"); schema.id="site-schema"; schema.type="application/ld+json"; document.head.appendChild(schema); }
+    schema.textContent=JSON.stringify(page.schema);
+  }, [pathname]);
+  return null;
+}
 
 function ScrollManager() {
   const location = useLocation();
@@ -60,16 +90,12 @@ function App() {
     };
   }, []);
 
-  useEffect(() => {
-    document.title = "CFOSutra — Outsourced Finance Team for Founder-Run Businesses | Bengaluru";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Part-time CFO & accounting services in Bengaluru. Bookkeeping · Payroll · GST · Fractional CFO. Books closed by the 5th, every month.");
-  }, []);
 
   return (
     <div className="App">
       <BrowserRouter>
         <ScrollManager />
+        <PageMetadata />
         <Routes>
           <Route path="/" element={<MarketingLayout><Home /></MarketingLayout>} />
           <Route path="/pricing" element={<MarketingLayout><Pricing /></MarketingLayout>} />

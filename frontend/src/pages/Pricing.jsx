@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react";
 import { RevealLine, FadeUp } from "../components/Reveal";
@@ -105,23 +105,6 @@ function Quiz({ onResult }) {
 export default function Pricing() {
   const [result, setResult] = useState(null);
 
-  useEffect(() => {
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: PRICING_FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    };
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.id = "faq-schema";
-    script.textContent = JSON.stringify(faqSchema);
-    document.head.appendChild(script);
-    return () => document.getElementById("faq-schema")?.remove();
-  }, []);
 
   return (
     <main className="pt-32 pb-16" data-testid="pricing-page">

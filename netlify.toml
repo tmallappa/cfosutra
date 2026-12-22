@@ -1,9 +1,22 @@
 [build]
   base = "frontend"
-  command = "yarn build"
+  command = "yarn build && node scripts/generate-public.mjs && node scripts/verify-public.mjs"
   publish = "build"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Known routes are generated as static directory indexes. Netlify serves 404.html for unknown paths.
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+[[headers]]
+  for = "/services.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
